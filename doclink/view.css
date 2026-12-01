@@ -1,0 +1,23 @@
+/* 会社が開く画面の枠（書類そのものの見た目は doc.css＝パスポートメーカーと同じ） */
+html, body.pv { margin: 0; padding: 0; background: #eef1f4 !important; color: #1f2328; }
+body.pv { font-family: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+.pv-bar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #d8dde3; }
+.pv-bar-in { max-width: 900px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pv-title { font-weight: 700; font-size: 16px; }
+.pv-trial { font-size: 11px; font-weight: 700; color: #fff; background: #c0582b; border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; }
+.pv-btn { font: inherit; font-weight: 700; font-size: 15px; color: #fff; background: #2f7d4f; border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; box-shadow: 0 2px 0 #1f5a37; }
+.pv-out { padding: 16px 8px 8px; }
+.pv-msg { max-width: 640px; margin: 24px auto; background: #fff; border-radius: 10px; padding: 20px; line-height: 1.8; }
+.pv-msg h2 { margin: 0 0 8px; font-size: 18px; color: #b3261e; }
+.pv-note { max-width: 760px; margin: 8px auto 32px; padding: 0 16px; font-size: 12px; color: #5b6470; line-height: 1.7; }
+.pv-doc { margin: 0 auto 18px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); padding: 24px 28px; box-sizing: content-box; }
+.pv-doc .doc-out { background: #fff; }
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  html, body.pv { background: #fff !important; }
+  .pv-np { display: none !important; }
+  .pv-out { padding: 0; }
+  .pv-doc { box-shadow: none; margin: 0; padding: 0; zoom: var(--pz, 1) !important; }
+  .pv-doc + .pv-doc { break-before: page; }
+  .pv-doc .pg + .pg { break-before: page; }
+}

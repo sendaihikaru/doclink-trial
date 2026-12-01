@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>書類リンクの試作</title>
+<style>
+body{margin:0;background:#f4f6f3;color:#1f2328;font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;line-height:1.75}
+.w{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0}
+.tag{font-size:11px;font-weight:700;color:#fff;background:#c0582b;border-radius:4px;padding:2px 6px;vertical-align:3px;margin-left:6px}
+.card{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 2px 0 #d5dcd2}
+h2{font-size:16px;margin:0 0 6px}h2::before{content:"♢ ";color:#2f7d4f}
+p,li{font-size:14px}.s{font-size:13px;color:#5b6470}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;color:#fff;background:#2f7d4f;border-radius:10px;padding:14px;box-shadow:0 3px 0 #1f5a37}
+.tb{display:flex;flex-wrap:wrap;gap:8px}.tb button{font:inherit;font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px;border:2px solid #2f7d4f;background:#fff;color:#2f7d4f}
+.res{border:1px solid #dde3da;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:6px}.acts a,.acts button{flex:1;text-align:center;text-decoration:none;font:inherit;font-weight:700;font-size:14px;padding:8px;border-radius:8px;border:2px solid #2f7d4f;color:#2f7d4f;background:#fff}
+.acts a.line{background:#06c755;border-color:#06c755;color:#fff}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>書類リンクの試作<span class="tag">試作</span></h1>
+<p class="s">履歴書などの応募書類を、シゴピタのサーバーに置かずに、リンクの中に入れて送る仕組みの試作です。中身は架空の見本だけを使ってください。</p>
+
+<div class="card">
+<h2>1. パスポートメーカーで試す</h2>
+<ul>
+<li>右下の「PDFを取り込む」：持っている履歴書・職務経歴書の PDF を、この端末の中だけで読み取って入れます。</li>
+<li>右下の「書類リンクで送る」：書類をリンクにして、LINE で送ります。</li>
+<li>見本の人の書類で試すときは、パスポートメーカーの「書類の見本」から入力をまねてください。</li>
+</ul>
+<a class="btn" href="app.html">パスポートメーカー（試作）を開く</a>
+<p class="s" style="margin-top:12px">取り込みを試す PDF（どれも架空の人）：<br>
+<a href="samples/rireki_kouroushou.pdf">厚労省の様式例の履歴書</a>／<a href="samples/rireki_hyo.pdf">表の形の履歴書</a>／<a href="samples/rireki_kajogaki.pdf">箇条書きの履歴書</a>／<a href="samples/shokumu_kajogaki.pdf">職務経歴書</a>／<a href="samples/rireki_scan.pdf">スキャンだけの履歴書（読めない例）</a><br>
+スマホでは、開いた PDF を「ファイル」に保存してから選んでください。</p>
+</div>
+
+<div class="card">
+<h2>2. 長さの試し</h2>
+<p class="s">決まった長さのリンクを作ります。LINE から LINE WORKS へ送って開き、「正しく届きました」と出れば、その長さは途中で切れずに届きます。</p>
+<div class="tb" id="tb"></div>
+<div id="tr"></div>
+</div>
+<p class="s">この試作のページは、入力した中身・PDF・書類を、この端末の外へ送りません（画面の設定で外への通信を止めています）。</p>
+</div>
+<script src="doclink/pmlink.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
